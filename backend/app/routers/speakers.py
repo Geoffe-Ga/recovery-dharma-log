@@ -30,7 +30,7 @@ def get_speaker_names(
         .distinct()
         .all()
     )
-    return sorted(name for (name,) in entries)
+    return sorted(name for (name,) in entries if name is not None)
 
 
 @router.get("/upcoming", response_model=list[SpeakerSchedule])
