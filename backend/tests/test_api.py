@@ -690,6 +690,23 @@ class TestSpeakersEndpoints:
         names = response.json()
         assert names == ["Alice", "Zara"]
 
+    def test_get_names_skips_meetings_without_a_speaker(
+        self,
+        client: TestClient,
+        auth_headers: dict[str, str],
+    ) -> None:
+        """A meeting whose speaker was unscheduled contributes no name."""
+        for meeting_date, name in (("2025-03-02", "Alice"), ("2025-03-09", "Zara")):
+            client.post(
+                "/speakers/schedule",
+                json={"meeting_date": meeting_date, "speaker_name": name},
+                headers=auth_headers,
+            )
+        client.delete("/speakers/schedule/2025-03-02", headers=auth_headers)
+        response = client.get("/speakers/names", headers=auth_headers)
+        assert response.status_code == 200
+        assert response.json() == ["Zara"]
+
 
 class TestOverridesEndpoints:
     """Tests for format override endpoints."""
