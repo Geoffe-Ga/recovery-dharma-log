@@ -7,6 +7,16 @@ updates:
       interval: weekly
     commit-message:
       prefix: "ci(deps)"
+    groups:
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+    # Majors are skipped for version updates only; security updates still come through.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: npm
     directory: /frontend
@@ -14,6 +24,16 @@ updates:
       interval: weekly
     commit-message:
       prefix: "deps(frontend)"
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+    # Majors are skipped for version updates only; security updates still come through.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: pip
     directory: /backend
@@ -21,3 +41,13 @@ updates:
       interval: weekly
     commit-message:
       prefix: "deps(backend)"
+    groups:
+      pip-minor-patch:
+        update-types:
+          - minor
+          - patch
+    # Majors are skipped for version updates only; security updates still come through.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
